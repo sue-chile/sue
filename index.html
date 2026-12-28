@@ -221,10 +221,11 @@
       }); }, 250);   // lo justo para que no ocurra tapado por la pantalla de carga al desvanecerse
     }
     poner(0);
+    var celular = matchMedia("(max-width:700px)").matches;   // ahí la franja solo se asoma al entrar: basta con eso para partir
     new IntersectionObserver(function (en, io) {
       if (!en[en.length - 1].isIntersecting) return;
       io.disconnect(); visto = true; partir();
-    }, { threshold: .6 }).observe(el);
+    }, { threshold: celular ? 0 : .6 }).observe(celular ? el.closest(".stat-strip") : el);
     new MutationObserver(partir).observe(h, { attributes: true, attributeFilter: ["class"] });
   })();
   </script>
@@ -435,7 +436,7 @@
 <script src="indicators.js"></script>
 <script src="fotos-drive.js"></script>
 <script src="publicaciones-data.js?v=6"></script>
-<script src="script.js?v=9"></script>
+<script src="script.js?v=10"></script>
 <script>
 /* Última publicación en el inicio */
 (function () {

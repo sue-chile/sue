@@ -70,10 +70,11 @@ document.addEventListener("touchstart", function () {}, { passive: true });
   if (!("IntersectionObserver" in window)) return;
   if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-  // Bloques que aparecen (solo "hojas": nunca uno dentro de otro)
+  // Bloques que aparecen (solo "hojas": nunca uno dentro de otro).
+  // La franja de cifras (.stat-strip) no va aquí: en el celular se asoma al entrar y se vería en blanco.
   var SELECTORES = [
     ".page-head .container > *", ".section-head > *", ".hero-grid > *",
-    ".stat-strip", ".card", ".team-card", ".grupo-nombre", ".values-list > *",
+    ".card", ".team-card", ".grupo-nombre", ".values-list > *",
     ".act-showcase", ".act-card", ".pub-row", ".pub-teaser", ".doc-teaser",
     ".pub-archive-head", ".filter-row", ".org-logos", ".info-block",
     ".contact-form", ".band .container > *", ".lede"
